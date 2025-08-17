@@ -1,0 +1,22 @@
+Now we will build out first feature - cattle list and details, but do not write any code yet.
+First, analyze the problem, outline your proposed approach, and present a plan for how you will implement the feature—including architecture choices, key components, and any design considerations.
+After presenting your plan, pause and ask for my confirmation or feedback before proceeding to write any code.
+Wait for my approval and any additional instructions. Only once I confirm, move on to implementation.
+
+This feature consists of two pages
+- Cattle list that shows the list of existing cattle groups already defined, with the ability to add new groups.
+- Cattle details allows the user to input a new cattle group or update an existing one.
+
+
+Page Layout & Design
+Reference Design: Use the mockup image located at misc/cattle_group.png for the cattle page and the cattle_details to add/update cattle details. 
+Theme Consistency: Use the colors and styling from the mockup. 
+Header: Include the standard application header. consistent with the landing page. 
+
+The orange postits and yellow circle with numbers are for information. Ignore them.
+
+Storage
+Design database structure to store the cattle groups and their details in the db.
+
+
+

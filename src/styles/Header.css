@@ -1,0 +1,52 @@
+.header {
+  background-color: #1B5E20;
+  color: white;
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0;
+  padding-left: 0;
+}
+
+.header-logo {
+  margin-right: 1rem;
+}
+
+.agcents-logo {
+  width: 2.5rem;
+  height: 2.5rem;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.header-title {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 0.75rem 1rem;
+  }
+  
+  .agcents-logo {
+    width: 2rem;
+    height: 2rem;
+  }
+  
+  .header-title {
+    font-size: 1.4rem;
+  }
+}

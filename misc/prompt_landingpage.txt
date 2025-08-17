@@ -1,0 +1,13 @@
+I want you to help me design the landing page for the app AgCentsEconomics, but do not write any code yet.
+First, analyze the problem, outline your proposed approach, and present a plan for how you will implement the feature—including architecture choices, key components, and any design considerations.
+After presenting your plan, pause and ask for my confirmation or feedback before proceeding to write any code.
+Wait for my approval and any additional instructions. Only once I confirm, move on to implementation.
+
+1. Page Layout & Design
+
+Reference Design: Use the mockup image located at misc/AgCents_Economics.png as the design reference
+Theme Consistency: Use the colors and styling from the mockup. 
+Header: Implement the top green banner with the logo and title as a header that will be used with all the other pages in the app.
+
+The orange postits and yellow circle with numbers are for information. Ignore them.
+
