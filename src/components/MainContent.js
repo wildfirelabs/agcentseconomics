@@ -6,7 +6,7 @@ import '../styles/MainContent.css';
 const MainContent = () => {
   return (
     <main className="main-content">
-      <div className="content-container">
+      <div className="content-container" data-testid="content-container">
         {/* Left Column */}
         <div className="content-column">
           <div className="left-section">

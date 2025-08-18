@@ -52,7 +52,7 @@ export const transformFormDataToDB = (formData) => {
       avg_weight: data.avgWeight || 0,
       avg_daily_gain: data.avgDailyGain || 0
     })) : [],
-    cullSale: cullSale ? {
+    cullSale: cullSale && cullSale.cows && cullSale.matureBulls && cullSale.calves ? {
       cull_cows_without_pregnancy: cullSale.cullCowsWithoutPregnancy,
       cull_date: cullSale.cullDate,
       cows_percent_per_year: cullSale.cows.percentPerYear,
@@ -67,6 +67,60 @@ export const transformFormDataToDB = (formData) => {
 
 // Transform database data to form format
 export const transformDBDataToForm = (dbData) => {
+  // Handle null or undefined input
+  if (!dbData) {
+    return {
+      id: '',
+      name: '',
+      ownership: 'Cow-Calf',
+      heiferRetention: 20,
+      created_at: '',
+      updated_at: '',
+      initialInventory: {
+        cows: { qty: 0, startingWeight: 0, matureWeight: 0, purchaseQty: 0, purchaseDate: '' },
+        youngCows: { qty: 0, startingWeight: 0, matureWeight: 0, purchaseQty: 0, purchaseDate: '' },
+        bredHeifers: { qty: 0, startingWeight: 0, matureWeight: 0, purchaseQty: 0, purchaseDate: '' },
+        replacementHeifers: { qty: 0, startingWeight: 0, matureWeight: 0, purchaseQty: 0, purchaseDate: '', percentOfCows: 0 },
+        calves: { qty: 0, startingWeight: 0, matureWeight: 0, purchaseQty: 0, purchaseDate: '', hasCalves: true },
+        heiferCalves: { qty: 0, startingWeight: 0, matureWeight: 0, purchaseQty: 0, purchaseDate: '' },
+        steerCalves: { qty: 0, startingWeight: 0, matureWeight: 0, purchaseQty: 0, purchaseDate: '' },
+        yearlingBulls: { qty: 0, startingWeight: 0, matureWeight: 0, purchaseQty: 0, purchaseDate: '' },
+        bulls: { qty: 0, startingWeight: 0, matureWeight: 0, purchaseQty: 0, purchaseDate: '' }
+      },
+      breeding: {
+        breedingDate: '6/1',
+        gestationPeriod: 283,
+        liveCalvingFirstCalf: 86.5,
+        calvingDate: '',
+        liveCalvingSecondCalf: 80,
+        weaningRate: '',
+        liveCalvingOlderCows: 96.0,
+        poundsWeanedPerExposedFemale: '',
+        newbornWeight: 75,
+        percentFemale: 51.5,
+        calfDeathsCalvingWeaning: 4,
+        otherDeathLoss: 3.5,
+        timeToWeaning: 7
+      },
+      dryLot: {
+        enabled: true,
+        afterGrazingPeriod: 60,
+        deathLoss: 7.0
+      },
+      weaningWeight: {
+        steerCalves: { avgWeight: 600, avgDailyGain: '' },
+        heiferCalves: { avgWeight: 500, avgDailyGain: '' }
+      },
+      cullSale: {
+        cullCowsWithoutPregnancy: true,
+        cullDate: '10/14',
+        cows: { percentPerYear: 0, date: '7/1', yearsOfAge: 10 },
+        matureBulls: { date: '7/1', yearsOfAge: 7 },
+        calves: { date: '10/15' }
+      }
+    };
+  }
+
   const transformed = {
     id: dbData.id,
     name: dbData.name || '',
